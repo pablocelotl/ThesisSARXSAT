@@ -3,10 +3,9 @@
 Follows the preprocessing of de Fonseca, Stella & Mazo, "Multivariate Sparse Modeling of Cross-Frequency
 Couplings in Neurophysiological Data" (Sec. III-C), extended to the hippocampal high gamma and ripple bands:
     1. continuous wavelet transform with a complex Morlet wavelet of q = 6 cycles, at the dataset's own rate
-       (1 kHz, so that ripples fit; the paper resampled to 200 Hz because its bands stopped at 45 Hz),
        at 1 Hz steps up to 45 Hz and 5 Hz steps from 50 to 250 Hz
     2. power |W|^2, averaged over the frequencies of each band (BANDS below)
-    3. block-average to 20 Hz (50 samples at 1 kHz, the paper's 10 samples at 200 Hz)
+    3. block-average to 20 Hz (50 samples at 1 kHz)
     4. drop the edges, where the wavelet runs past the data (3 standard deviations of the slowest wavelet)
     5. log10, then remove a linear trend and z-score every (signal, band) feature
 Rows taken from the 50 Hz video (the first --video-rows rows, as written by make_combined_dataset.py) only get
